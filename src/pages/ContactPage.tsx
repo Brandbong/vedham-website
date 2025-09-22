@@ -138,7 +138,7 @@ const ContactPage: React.FC = () => {
                   {contactInfo.map((info, index) => {
                     const IconComponent = info.icon;
                     return (
-                      <div key={index} className="glass rounded-xl p-6 neon-border hover:glow-mint transition-all duration-300 card-3d">
+                      <div key={index} className="glass rounded-xl p-6 neon-border hover:glow-mint transition-all duration-300 card-3d group">
                         <div className="inline-flex p-3 rounded-lg bg-gradient-to-r from-electric-mint to-electric-orange mb-4 glow-mint">
                           <IconComponent className="h-6 w-6 text-forest-green" />
                         </div>
@@ -146,10 +146,10 @@ const ContactPage: React.FC = () => {
                         <p className="text-gray-200 mb-3">{info.details}</p>
                         <button
                           onClick={info.onClick}
-                          className="inline-flex items-center text-electric-mint hover:text-electric-orange font-medium transition-all duration-300 hover:scale-105"
+                          className="inline-flex items-center text-electric-mint hover:text-electric-orange font-medium transition-all duration-300 hover:scale-105 group-hover:translate-x-1"
                         >
                           {info.action}
-                          <svg className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-4 h-4 ml-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
                           </svg>
                         </button>

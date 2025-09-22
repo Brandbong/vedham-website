@@ -51,32 +51,72 @@ const Footer: React.FC = () => {
                 <div className="glass p-2 rounded-lg group-hover:glow-mint transition-all duration-300">
                   <MapPin className="h-4 w-4 text-electric-mint flex-shrink-0" />
                 </div>
-                <span className="text-sm text-gray-300 group-hover:text-white transition-colors">
+                <button 
+                  onClick={() => {
+                    const address = '46.Lakshminarayana St, Maruthi Nagar, Kanchipuram';
+                    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                    
+                    if (isMobile) {
+                      if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                        window.location.href = `maps://maps.google.com/?q=${encodeURIComponent(address)}`;
+                      } else if (/Android/i.test(navigator.userAgent)) {
+                        window.location.href = `geo:0,0?q=${encodeURIComponent(address)}`;
+                      }
+                    } else {
+                      window.open(`https://maps.google.com/?q=${encodeURIComponent(address)}`, '_blank');
+                    }
+                  }}
+                  className="text-sm text-gray-300 group-hover:text-white transition-colors text-left hover:underline"
+                >
                   46.Lakshminarayana St, Maruthi Nagar, Kanchipuram
-                </span>
+                </button>
               </div>
               
               <div className="flex items-center space-x-3 group">
                 <div className="glass p-2 rounded-lg group-hover:glow-orange transition-all duration-300">
                   <Mail className="h-4 w-4 text-electric-orange flex-shrink-0" />
                 </div>
-                <a href="mailto:Support@vedhameldix.com" className="text-sm text-gray-300 hover:gradient-text transition-all duration-300">
+                <button 
+                  onClick={() => {
+                    const email = 'Support@vedhameldix.com';
+                    const subject = 'General Inquiry - Vedham Eldix';
+                    const body = 'Hi,\n\nI would like to know more about your products.\n\nThank you!';
+                    try {
+                      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                    } catch (error) {
+                      navigator.clipboard.writeText(email).then(() => {
+                        alert('Email address copied to clipboard: ' + email);
+                      }).catch(() => {
+                        alert('Please email us at: ' + email);
+                      });
+                    }
+                  }}
+                  className="text-sm text-gray-300 hover:gradient-text transition-all duration-300 hover:underline"
+                >
                   Support@vedhameldix.com
-                </a>
+                </button>
               </div>
               
               <div className="flex items-center space-x-3 group">
                 <div className="glass p-2 rounded-lg group-hover:glow-mint transition-all duration-300">
                   <MessageCircle className="h-4 w-4 text-electric-mint flex-shrink-0" />
                 </div>
-                <a 
-                  href="https://wa.me/919842909360" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
+                <button 
+                  onClick={() => {
+                    const phone = '919842909360';
+                    const message = 'Hi! I would like to know more about Vedham Eldix products.';
+                    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                    
+                    if (isMobile) {
+                      window.location.href = `whatsapp://send?phone=${phone}&text=${encodeURIComponent(message)}`;
+                    } else {
+                      window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`, '_blank');
+                    }
+                  }}
                   className="text-sm text-gray-300 hover:gradient-text transition-all duration-300"
                 >
                   WhatsApp Order
-                </a>
+                </button>
               </div>
             </div>
           </div>
